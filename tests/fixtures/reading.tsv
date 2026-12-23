@@ -1,0 +1,60 @@
+结论：	不可删除离线副本。	恢复演练尚未结束。	例外：临时缓存可清空。	恢复耗时四分钟。
+最终建议：	采用分批发布。	每批需要独立监控。	风险：旧版本会重复请求。	样本来自低峰时段。
+决定：	暂缓调整索引。	写入量保持平稳。	反例：月末查询会变慢。	读延迟中位数为三秒。
+建议：	保留两个备选站点。	线路费用已计入预算。	限制：只能同时启用一个站点。	两站点可以独立切换。
+-	先做小范围试点。	参与者已知情。	但样本只覆盖工作日。	回收了三份反馈。
+结论：	禁止把日志直接公开。	记录含有个人标识。	除非已经完成脱敏。	抽检发现姓名字段。
+答案：	选择本地队列。	任务顺序需要稳定。	例外：图片处理可并行。	队列长度为二十。
+最终结论：	维持原有票价。	成本可以覆盖。	风险：换乘折扣尚未核验。	核算表已复查。
+决策：	不要合并两个校区的数据。	两组测量口径不同。	限制：只允许对比趋势。	表内单位存在差异。
+结论：	保留人工校对环节。	文稿涉及多种语言。	反例：短标题可能含双关语。	初稿有三处歧义。
+-	把文档拆成三个章节。	面向三类读者。	例外：索引独立成页。	试读者找到目录用时更短。
+建议：	回滚最近一次排版更改。	竖排模式需要兼容。	风险：较小屏幕会遮挡表头。	复现设备为窄屏。
+结论：	停止自动覆盖目录。	用户可能编辑过目录。	除非用户主动确认替换。	有两处手写标题。
+最终建议：	将同步窗口移到下午。	主要用户位于东区。	但周五安排仍需确认。	午后重试次数较低。
+决定：	先检查温度记录。	传感器位于机箱内。	限制：外壳读数不能替代内部数据。	内外相差五度。
+答案：	选择蓝色线条方案。	背景以浅色为主。	反例：灰度打印时对比度不足。	样张显示轮廓清晰。
+-	先补录纸质单据。	电子档案缺失一周。	风险：重复录入会影响总数。	纸质单据共有九张。
+结论：	允许在校内展示作品。	作者已明确许可。	但不得用于对外宣传。	授权书写明展示地点。
+决策：	采用有线接入。	接口已部署。	例外：移动终端继续用无线。	连接测试持续半小时。
+最终结论：	继续保留原始样本。	新仪器仍在校准。	限制：不得用于正式统计。	各组均有一份副本。
+建议：	优先修复键盘导航。	焦点可能离开弹窗。	反例：触摸模式未出现该问题。	键盘操作可稳定复现。
+-	不建议缩短交接时间。	两班任务重合。	风险：值班记录可能缺项。	交接事项共有八条。
+决定：	只处理已完成的订单。	状态字段可供查询。	例外：撤销单单独核对。	列表含历史订单。
+结论：	暂停夜间通知。	消息可以延迟送达。	除非用户主动开启提醒。	夜间阅读量极低。
+答案：	选择独立的测试环境。	测试会覆盖样本。	限制：不能接入正式数据。	本地有隔离空间。
+最终建议：	保留上季度基线。	本期样本量偏少。	风险：两期季节因素不同。	上一季度覆盖全部站点。
+-	拒绝本次自动清理。	相册内容仍在归档。	例外：用户标注的空目录可移除。	目录存在相同文件名。
+结论：	延长图书借阅期。	学期仍有三周。	但热门书籍不适用。	大部分书籍有余量。
+决定：	分开记录两组实验。	照明强度存在差异。	限制：不能合并计算均值。	第二组使用窗外光源。
+最终建议：	暂不改变默认字体。	部分设备缺少字形。	反例：新设备显示正常。	旧设备有空白方框。
+Conclusion: 	Do not enable the nightly export.	The source is read only.	Exception: manual snapshots are allowed.	One dry run completed.
+Decision: 	Adopt a rolling schedule.	Capacity is stable.	Risk: the holiday week has fewer staff.	Three weeks were observed.
+Final: 	Keep the previous color scale.	The legend is shared.	Counterexample: the new palette wins in daylight.	Two charts use the legend.
+Recommendation: 	Use local document storage.	Readers work offline.	But shared folders require review.	The site has intermittent service.
+-	Postpone the schema change.	The old client is still active.	Unless the last client is retired.	There are two active versions.
+Answer: 	Never overwrite existing records.	Identifiers may repeat.	Exception: explicit corrections can be saved.	Three duplicate names appeared.
+Conclusion: 	Keep the accessible route open.	The ramp meets the plan.	Limitation: only the east entrance is open.	The map includes a ramp.
+Final decision: 	Approve the short workshop.	The room is available.	Risk: subtitles need another pass.	The rehearsal fit the time.
+Summary: 	Choose the second outline.	It follows the reading order.	Caveat: the appendix still needs a title.	The draft has five sections.
+Decision: 	Do not compress the reference images.	Readers compare fine details.	Except for the preview thumbnails.	The source images contain fine lines.
+-	Start with a small pilot.	The library has spare devices.	Limitation: only morning groups were sampled.	Attendance was stable.
+Recommendation: 	Keep the help panel visible.	New readers ask similar questions.	However the mobile display has less space.	The first session had six questions.
+Conclusion: 	Defer the automatic rename.	Several titles share a prefix.	Risk: links may change.	Three files share a title.
+Answer: 	Choose a monthly review.	Reports arrive in batches.	Exception: time sensitive reports need a separate path.	The last cycle lasted four weeks.
+Final answer: 	Keep both translation drafts.	The audience includes two regions.	Counterexample: a single glossary covers the labels.	The spelling differs.
+Decision: 	Do not pool these results.	The instruments use different scales.	Limitation: trends can be compared only within groups.	The raw ranges differ.
+-	Reject the new shortcut.	The key is already assigned.	Unless the user remaps the command.	The editor lists two bindings.
+Final: 	Use a plain text fallback.	Some readers have no graphics.	Risk: indentation may be lost.	The sample contains a tree.
+Conclusion: 	Retain the captions.	The recording includes speech.	Exception: silent clips can use a title card.	The clip lasts ten seconds.
+Recommendation: 	Separate urgent and routine work.	The queues have different owners.	However both queues use the same room.	The roster has two leads.
+Decision: 	Limit enrollment to one class.	The instructor has one free slot.	Caveat: a second instructor may join later.	The timetable is complete.
+-	Stop the automatic sync.	The target folder has local edits.	Exception: the empty sandbox is safe to sync.	The editor shows two unsaved files.
+Conclusion: 	Keep a printed checklist.	The screen is sometimes unavailable.	Risk: printed dates become stale.	The last session lost power.
+Answer: 	Proceed with the first design.	The layout passed contrast review.	But a narrow screen still clips the heading.	The large screen rendered correctly.
+Final recommendation: 	Do not remove the older guide.	Readers still follow its links.	Unless a redirect has been verified.	The report lists twelve visits.
+Decision: 	Release the glossary separately.	The book is still being edited.	Limitation: terminology may change.	The editor marked four entries.
+-	Delay the survey launch.	One question has two meanings.	However the consent page is complete.	The pilot flagged an ambiguous verb.
+Conclusion: 	Use the larger van.	The display boards are tall.	Exception: small posters can travel separately.	The largest board measures two meters.
+Recommendation: 	Adopt the simpler diagram.	The audience is new to the topic.	Counterexample: experienced readers preferred the detailed version.	Most readers used the overview.
+Final: 	Avoid adding a second menu.	The current menu is searchable.	Risk: new items may be hard to discover.	The prototype supports search.

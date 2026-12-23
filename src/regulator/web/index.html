@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__SESSION__">
+<meta name="csrf" content="__CSRF__">
+<meta name="profile" content="__PROFILE__">
+<title>del-01-aperture · 本机实验台 v0.1.2</title>
+<link href="/mark.svg" rel="icon">
+<link href="/lab.css" rel="stylesheet">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <img src="/mark.svg" alt="" width="40" height="40"><div class="brand"><h1>del-01-aperture</h1><small>v0.1.2 · 渐进式 AI 信息光圈</small></div>
+  <div class="spacer"></div>
+  <div class="segmented" aria-label="选择档案" role="group">
+    <button id="demo">演示档案</button><button id="local">个人档案</button>
+  </div>
+  <button id="engine" class="outline"><i class="dot"></i><span id="mode">离线引擎</span><span aria-hidden="true">⌄</span></button>
+</div></header>
+<main class="wrap" id="labMain">
+  <section class="row tools" aria-label="输入与预设">
+    <button id="edit" class="solid"><b aria-hidden="true">＋</b> 导入内容</button>
+    <button id="location" title="切换领域和主题">选择主题</button>
+    <div class="theater-entry">
+      <button id="openTheater" aria-controls="theater" disabled>
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M8 5.5 15 10l-7 4.5Z"/></svg>
+        5 秒体感剧场
+      </button>
+      <small>请切换到演示档案</small>
+    </div>
+    <div class="spacer"></div>
+    <div class="row presets" id="presets"><span class="muted">演示预设</span>
+      <button data-preset="oscillation"><svg viewBox="0 0 20 20"><path d="M1 10h4l3-7 4 14 3-7h4"/></svg>草稿震荡</button>
+      <button data-preset="dispute"><svg viewBox="0 0 20 20"><path d="M2 10h3c5 0 3-6 8-6h4m-3-3 3 3-3 3M5 10c5 0 3 6 8 6h4m-3-3 3 3-3 3"/></svg>两方分歧</button>
+      <button data-preset="pointer"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0"/></svg>1 TiB 指针回放</button>
+    </div>
+    <button id="purge" title="清除本档案全部原文">清除原文</button>
+  </section>
+  <section id="time" class="row"><span class="time-icon">◷</span><span>虚拟 UTC</span><time id="clock"></time>
+    <div class="row jumps"><button data-days="1">+1 天</button><button data-days="7">+7 天</button><button data-days="30">+30 天</button></div>
+    <div class="spacer"></div><button data-preset="expert">载入熟练领域 ↗</button>
+  </section>
+  <div id="status" role="status" hidden></div>
+  <div class="columns">
+    <section class="card reading" aria-label="分层阅读">
+      <div class="row heading"><h2>分层阅读</h2><span id="version" class="mono"></span>
+        <span class="spacer"></span><span id="where"></span><button id="back">← 返回</button></div>
+      <div class="row mark"><span id="source"></span><span id="confidence"></span><span id="risk"></span><button id="ack" hidden>确认已读</button><button id="branch" hidden>切换来源</button></div>
+      <p id="advisory" role="status" hidden></p>
+      <nav id="layers" aria-label="展开层级">
+        <button data-layer="0">结论</button><span>›</span><button data-layer="1">前提</button><span>›</span><button data-layer="2">依赖</button><span>›</span><button data-layer="3">证据</button><span>›</span><button data-layer="4">原文</button>
+      </nav>
+      <div id="reader" tabindex="0" aria-label="当前内容"><div id="items"></div>
+        <div id="raw" hidden>
+          <p id="warning"></p><pre id="slice" hidden></pre>
+          <div class="row"><button id="prevRaw">上一片</button><span id="range"></span><button id="nextRaw">下一片</button>
+          <button id="reveal" class="solid">申请读取</button></div>
+        </div>
+        <button id="more" class="outline" hidden>下一页 →</button>
+        <div id="metrics" hidden></div>
+      </div>
+      <div class="preview">
+        <div class="row"><strong>档位预览</strong><span id="previewInfo" class="muted">只读 · 单元 / 分支上限</span><span class="spacer"></span><button id="reset" hidden>退出预览</button></div>
+        <div class="levels" role="group" aria-label="只读预览 · 单元和分支预算"></div>
+      </div>
+      <div class="feedback">
+        <div role="group" aria-labelledby="ratingTitle">
+          <strong id="ratingTitle">长期复述评分</strong>
+          <button data-rating="OVERLOADED"><span>↓ 负荷过高</span><small>要点还说不清</small></button>
+          <button data-rating="COMFORTABLE"><span>＝ 刚刚好</span><small>能复述核心条件</small></button>
+          <button data-rating="EXPANDED"><span>↑ 可再展开</span><small>轻松复述，愿意试升</small></button>
+        </div>
+        <div><strong>即时调节</strong>
+          <button id="collapse"><span>仅收拢</span><small>60 秒，不评分</small></button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <section class="card panel">
+        <div class="row"><h2>实时调压</h2><span class="spacer"></span><i class="dot"></i><span id="connection">模拟负荷</span></div>
+        <div class="row readout"><strong id="level">—</strong><div><b id="levelName"></b><div id="budget"></div></div>
+          <svg id="signal" viewBox="0 0 174 54" aria-label="最近的模拟负荷" role="img"></svg></div>
+        <div class="row"><label for="load">负荷</label><input type="range" min="0" max="1" step=".01" id="load" value=".25"><output id="value" for="load">0.25</output></div>
+        <div class="buttons"><button id="spike">ϟ 尖峰 0.92</button><button id="disconnect">断流</button>
+          <button id="focus">专注</button><button id="restore">↺ 恢复</button></div>
+        <details id="factors"><summary id="reason">查看调压依据</summary><div id="explain"></div></details>
+        <div class="row" id="trial" hidden>试升一级？<button id="accept">试升</button><button id="decline">暂不</button></div>
+      </section>
+      <section class="card charts">
+        <div class="row"><h2>领域可塑性</h2><span class="spacer"></span><small id="today"></small></div>
+        <div id="dsr" class="row"></div><small id="axes"></small>
+        <svg id="memory" viewBox="0 0 430 95" role="img" aria-label="领域记忆与预计提取率"></svg>
+        <div id="forecast"></div>
+        <div class="row scale"><strong>带宽阶梯</strong><span class="spacer"></span><span class="base">┅ 领域 B</span><span class="live">━ 实际 L</span></div>
+        <svg id="steps" viewBox="0 0 430 77" role="img" aria-label="领域基线与实际档位变化"></svg>
+      </section>
+    </aside>
+  </div>
+  <footer class="row"><span>仅限本机 · 数据存于当前档案</span><span class="spacer"></span><span id="retention">隔离原文最多保留 24 小时</span></footer>
+</main>
+<main class="wrap" id="theater" hidden tabindex="-1" aria-labelledby="theaterTitle">
+  <div class="theater-top">
+    <h2 id="theaterTitle">5 秒体感剧场</h2>
+    <span class="theater-mode">本地合成剧本 · 真实管道</span>
+    <span id="playState" role="status"></span>
+    <button id="exitTheater" class="outline">← 返回实验台</button>
+  </div>
+  <div class="acts">
+    <ol aria-label="四幕时间线">
+      <li data-act="1"><b>01</b><span>草稿风暴</span></li>
+      <li data-act="2"><b>02</b><span>隐藏保命前提</span></li>
+      <li data-act="3"><b>03</b><span>多 Agent 虚假共识</span></li>
+      <li data-act="4"><b>04</b><span>急刹车与缓恢复</span></li>
+    </ol>
+    <p aria-live="polite" aria-atomic="true"><strong id="actTitle"></strong><span id="actNote"></span></p>
+  </div>
+  <div class="comparison">
+    <section class="unfiltered" aria-labelledby="incomingTitle">
+      <div class="screen-title">
+        <h3 id="incomingTitle">裸接 AI 高压流</h3>
+        <span>未保护</span>
+        <svg viewBox="0 0 130 28" role="img" aria-label="最近 22 次输入的草稿方向与长度，推进向上，撤销向下"><title>最近 22 次输入的草稿方向与长度，推进向上，撤销向下</title><path id="stormTrace"/></svg>
+      </div>
+      <div class="stream-key"><span>原始输入</span><span class="draft">草稿</span><span class="published">成稿</span></div>
+      <div id="streamLog" tabindex="0" role="region" aria-label="剧本原始输入流"></div>
+      <dl class="counters">
+        <div><dt>原始已灌入字数</dt><dd id="inCount1">—</dd></div>
+        <div><dt title="同一来源的草稿在推进和撤销之间切换的次数">草稿翻转次数</dt><dd id="inCount2">—</dd></div>
+        <div><dt>活跃分支数</dt><dd id="inCount3">—</dd></div>
+        <div><dt title="含标记的草稿字符数占全部输入字符数的比例">噪声占比</dt><dd id="inCount4">—</dd></div>
+      </dl>
+    </section>
+    <section class="regulated" aria-labelledby="outgoingTitle">
+      <div class="screen-title">
+        <h3 id="outgoingTitle">经过 Aperture 稳压</h3>
+        <span>实时稳压</span>
+        <svg viewBox="0 0 130 28" role="img" aria-label="最近 22 次输入的实际投影单元数"><title>最近 22 次输入的实际投影单元数</title><path id="unitTrace"/></svg>
+      </div>
+      <div class="theater-mark">
+        <span id="outSource"></span><span id="outConfidence"></span><span id="outRisk"></span><span id="outVersion"></span>
+        <button id="showEvidence" aria-expanded="false" aria-controls="outEvidence">查看依据</button>
+      </div>
+      <div class="theater-reading" tabindex="0" role="region" aria-label="当前可见的阅读单元">
+        <p id="outAdvisory"></p>
+        <div id="outItems"></div>
+        <div id="outEvidence" hidden tabindex="-1" role="region" aria-label="当前证据"></div>
+      </div>
+      <div class="policy-strip" role="region" aria-label="档位与模拟负荷" tabindex="0">
+        <div class="policy-data">
+          <span>当前档位 <strong id="outLevel">—</strong></span><b id="outLock"></b>
+          <span>模拟负荷 <b id="outRaw">—</b></span><span>保护上限 <b id="outCeiling">—</b></span>
+        </div>
+        <button id="fastRecover" hidden>快进恢复</button>
+        <p id="outReason"></p><p id="outRecovery"></p>
+      </div>
+      <dl class="counters">
+        <div><dt>当前仅呈现单元数</dt><dd id="outUnits">—</dd></div>
+        <div><dt title="统计当前画面与草稿独有的连续六字片段重叠的字数，无法识别短片段和改写">草稿泄露</dt><dd id="outLeaks">—</dd></div>
+        <div><dt>必要前提保留</dt><dd id="outConditions">—</dd></div>
+        <div><dt title="从无冲突转为冲突的累计次数">冲突拦截数</dt><dd id="outConflicts">—</dd></div>
+      </dl>
+    </section>
+  </div>
+  <div class="playback" role="group" aria-label="剧场控制">
+    <button id="playPause" class="solid">暂停</button>
+    <button id="replayTheater" class="outline">重播</button>
+    <select id="speed" aria-label="播放倍速"><option value="1">1×</option><option value="2">2×</option></select>
+    <div class="track">
+      <span id="elapsed"></span><progress id="playProgress" value="0" max="1" aria-label="剧本播放进度"></progress><span id="duration"></span>
+    </div>
+    <button id="theaterSpike"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="m12 1-9 11h6l-1 7 9-11h-6Z"/></svg>模拟大脑过载 · 0.92</button>
+  </div>
+</main>
+<dialog id="editor"><div class="row"><h2>输入内容</h2><button data-close aria-label="关闭">×</button></div>
+  <div class="fields"><label>领域<input id="domain" maxlength="64" list="domains" autocomplete="off"></label>
+    <datalist id="domains"><option value="systems">系统设计</option><option value="writing">写作</option><option value="science">科学</option></datalist>
+    <label>主题<input id="topic" maxlength="64" autocomplete="off"></label></div>
+  <small>标识使用英文字母、数字、点、短横线或下划线。导入同一主题会更新粘贴来源。</small>
+  <label>AI 输出<select id="inputFormat" aria-label="输入格式"><option value="auto">自动识别</option><option value="text/plain">纯文本</option><option value="application/json">JSON</option></select><textarea id="paste" rows="8" autocomplete="off" spellcheck="false" placeholder='粘贴长文、含 &lt;think&gt; 的文本或 {"reasoning_trace":"草稿","final":"结论：…","complete":true}'></textarea></label>
+  <label class="row"><input type="checkbox" id="confirm"> 我确认已分离草稿，剩余可见内容是成稿</label>
+  <small>未确认时保持待定。导入只在本机进行，隔离原文可随时清除。</small>
+  <div class="row actions"><button id="select">打开已有主题</button><button class="solid" id="submit">导入并阅读</button></div>
+</dialog>
+<dialog id="settings"><div class="row"><h2>引擎设置</h2><button data-close aria-label="关闭">×</button></div>
+  <p id="session"></p>
+  <label>HTTPS 基础地址<input type="url" id="endpoint" autocomplete="off" spellcheck="false" placeholder="https://…/v1"></label>
+  <label>模型<input id="model" autocomplete="off" spellcheck="false"></label>
+  <label>密钥<input type="password" id="key" autocomplete="new-password"></label>
+  <small>默认离线。配置不联网，密钥仅存于本机会话，闲置 15 分钟或切回离线即清除。每次发送前需预览并批准。使用系统环境中的代理与证书。</small>
+  <div class="row actions"><button id="offline">切回离线</button><button class="outline" id="setup">配置会话</button><button class="solid" id="prepare">预览本次请求</button></div>
+</dialog>
+<dialog id="approval"><div class="row"><h2>核对本次外发</h2><button data-close aria-label="取消">×</button></div>
+  <p id="address"></p><p id="purpose"></p><pre id="outgoing"></pre>
+  <details><summary>查看完整请求体及系统指令</summary><pre id="body"></pre></details>
+  <p>已发送的数据无法撤回。只批准本次请求，预览两分钟后失效。</p>
+  <div class="row actions"><button data-close>取消</button><button class="solid" id="approve">批准并发送一次</button></div>
+</dialog>
+<dialog id="consent"><h2 id="confirmTitle"></h2><p id="notice"></p>
+  <div class="row actions"><button data-close autofocus>取消</button><button class="solid" id="agree">确认</button></div></dialog>
+<div id="toast" role="alert" hidden></div>
+</body></html>
