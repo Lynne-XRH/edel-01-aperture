@@ -1,10 +1,12 @@
-# del-01-aperture · v0.1.2
+# edel-01-aperture · v0.1.2
 
 > Adaptive progressive-disclosure reader and load regulator for high-volume AI output. (Python package: `cognitive-regulator`)
 
 [简体中文](README_zh.md) · [Design review](docs/spec-v0.1.md) · [Verification report](docs/verification-v0.1.md) · [MIT license](LICENSE)
 
 **A local reader for long AI answers.** Start with a conclusion, inspect the assumptions and evidence, and open a small piece of the original only when needed. The reader adjusts how much you see using content structure, a domain-specific review history and a simulated load signal.
+
+![5-second split-screen demo: raw AI reasoning stream vs. edel-01-aperture regulated view](docs/demo-theater.gif)
 
 The lab runs in Simplified Chinese. It accepts Chinese and English text and works offline after installation. The Python service serves every asset on loopback. It needs no model weights, API key, GPU, CDN, JavaScript build system or device driver.
 

@@ -1,10 +1,12 @@
-# del-01-aperture · v0.1.2
+# edel-01-aperture · v0.1.2
 
 > 01 号实验 · 渐进式 AI 信息光圈与负荷稳压器（Python 包名：`cognitive-regulator`）
 
 [English](README.md) · [设计评审稿](docs/spec-v0.1.md) · [全量实测](docs/verification-v0.1.md) · [MIT 许可](LICENSE)
 
 **先读结论，需要时再看前提、依赖、证据和隔离原文。** 实验台根据内容结构、当前领域的复习记录和模拟负荷，决定首屏出现多少信息。页面与图表由本机提供，安装依赖后可完全离线运行，无需密钥、模型权重、GPU、前端构建工具或生理设备驱动。
+
+![5 秒体感剧场：左侧原始 AI 思考流 vs 右侧 edel-01-aperture 实时稳压](docs/demo-theater.gif)
 
 ## 5 秒体验左右分屏
 
